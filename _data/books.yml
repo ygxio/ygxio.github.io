@@ -1,0 +1,14 @@
+# Everything I've read: books, articles, blog posts. Newest first; shown in this order on /bookshelf/.
+#
+#   title:   required
+#   author:  required
+#   type:    book | article | blog   (optional, defaults to book)
+#   note:    one line, optional
+#   link:    URL, optional (worth adding for articles and blogs)
+#
+# Example:
+# - title: Database Internals
+#   author: Alex Petrov
+#   type: book
+
+[]

@@ -1,5 +1,12 @@
 title: Yogesh Singla
 tagline: Notes on databases, systems, and performance engineering.
+
+# Newspaper masthead. Change freely.
+paper:
+  name: The Hot Path
+  motto: "All the profiles fit to print"
+  founded: 2026   # volume number counts up from this year
+
 description: Technical writing on databases, Rust, systems programming, and making things fast.
 author:
   name: Yogesh Singla

@@ -15,7 +15,7 @@ Commit and push to `main`; GitHub Pages rebuilds. URL is `/<slug>/`.
 
 ```yaml
 title: "Large futures in Rust"
-description: "One line shown under the title, on the home page and in link previews."
+description: "One line used in link previews, the archive and the RSS feed."
 date: 2026-09-01 22:00:00 +0530
 updated: 2026-09-10        # optional, shows "Updated ..."
 tags: [rust, performance]
@@ -41,9 +41,23 @@ image: /assets/img/x.png   # optional, social preview card
 - **TOC**: built from `##` and `###` headings, shown on wide screens. Headings get `#` anchor links.
 - Dark mode, reading time, reading progress bar, RSS (`/feed.xml`), sitemap, SEO/OpenGraph tags.
 
+## Bookshelf
+
+Reading (books, articles, blog posts) lives in `_data/books.yml`, newest first:
+
+```yaml
+- title: Database Internals
+  author: Alex Petrov
+  type: book            # book | article | blog, defaults to book
+  note: "One line."     # optional
+  link: https://...     # optional
+```
+
+`/bookshelf/` lists them in order.
+
 ## Config
 
-`_config.yml`: `title`, `tagline`, `author`, `url`, `baseurl`.
+`_config.yml`: `title`, `tagline`, `author`, `url`, `baseurl`, and `paper` (masthead name, motto, founding year for the volume number).
 
 If the repo is named `<user>.github.io`, keep `baseurl: ""`. For a project repo, set `baseurl: "/<repo-name>"`.
 

@@ -2,8 +2,12 @@
 layout: default
 ---
 <article class="wrap page">
-  {% if page.title %}<h1 class="page-title">{{ page.title | escape }}</h1>{% endif %}
-  <div class="prose">
+  <header class="page-header">
+    {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+    {% if page.title %}<h1 class="page-title">{{ page.title | escape }}</h1>{% endif %}
+    {% if page.deck %}<p class="deck">{{ page.deck }}</p>{% endif %}
+  </header>
+  <div class="prose{% if page.dropcap %} dropcap{% endif %}">
     {{ content }}
   </div>
 </article>

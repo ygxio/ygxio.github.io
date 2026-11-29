@@ -1,0 +1,20 @@
+---
+title: Bookshelf
+kicker: Literary Supplement
+deck: Books, articles and blog posts I've read.
+permalink: /bookshelf/
+---
+
+{% if site.data.books and site.data.books.size > 0 %}
+<ol class="book-list">
+  {%- for b in site.data.books %}
+  <li class="book">
+    <cite class="book-title">{% if b.link %}<a href="{{ b.link }}">{{ b.title }}</a>{% else %}{{ b.title }}{% endif %}</cite>
+    <span class="book-author"><span class="book-type">{{ b.type | default: "book" }}</span> · {{ b.author }}</span>
+    {%- if b.note %}<p class="book-note">{{ b.note }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ol>
+{% else %}
+<p class="shelf-empty">Nothing on the shelf yet.</p>
+{% endif %}

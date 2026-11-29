@@ -1,13 +1,26 @@
 ---
 layout: default
 ---
-<section class="wrap home">
-  <div class="intro">
-    <h1>{{ site.author.name }}</h1>
-    <p>{{ site.tagline }}</p>
-    <div class="prose intro-body">{{ content }}</div>
+<section class="wrap-wide front">
+  <div class="front-top">
+    <div class="front-main">
+      <h2 class="box-title">Latest</h2>
+      {% if site.posts.size > 0 %}
+      {% include post-list.html posts=site.posts limit=10 desc=false %}
+      {% if site.posts.size > 10 %}<p class="archive-link"><a href="{{ '/archive/' | relative_url }}">Every back issue in the archive →</a></p>{% endif %}
+      {% else %}
+      <p class="post-desc">The presses are warming up. First story soon.</p>
+      {% endif %}
+    </div>
+
+    <aside class="front-sidebar">
+      <section class="box">
+        <h3 class="box-title">From the Editor</h3>
+        <div class="box-body">{{ content }}</div>
+        <a class="box-more" href="{{ '/about/' | relative_url }}">More about the editor →</a>
+      </section>
+
+    </aside>
   </div>
 
-  <h2 class="section-title">Writing</h2>
-  {% include post-list.html posts=site.posts %}
 </section>

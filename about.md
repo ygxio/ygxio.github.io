@@ -1,11 +1,12 @@
 ---
 title: About
+kicker: From the Editor
 permalink: /about/
 ---
 
-I'm Yogesh Singla. I like finding out why software is slow and making it faster, especially databases, connection poolers and storage engines.
+I'm Yogesh Singla, and I love to work on databases.
 
-Recent work includes performance fixes in [PgDog](https://github.com/pgdogdev/pgdog), a Rust connection pooler for PostgreSQL.
+## Correspondence
 
 - GitHub: [ygxio](https://github.com/ygxio)
 - Email: yogeshsingla481 [at] gmail [dot] com

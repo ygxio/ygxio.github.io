@@ -5,9 +5,11 @@ layout: default
 <div class="post-grid{% if page.toc == false %} no-toc{% endif %}">
   <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
     <header class="post-header">
+      {% if page.tags.size > 0 %}<p class="kicker">{{ page.tags.first }}</p>{% endif %}
       <h1 class="post-title" itemprop="headline">{{ page.title | escape }}</h1>
-      {% if page.description %}<p class="post-lede">{{ page.description | escape }}</p>{% endif %}
       <p class="post-meta">
+        <span class="byline-name">By <span itemprop="author">{{ site.author.name }}</span></span>
+        <span aria-hidden="true">·</span>
         <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%B %-d, %Y' }}</time>
         <span aria-hidden="true">·</span>
         <span>{% include reading-time.html content=content %}</span>
@@ -21,7 +23,7 @@ layout: default
       {% endif %}
     </header>
 
-    <div class="prose" itemprop="articleBody">
+    <div class="prose dropcap" itemprop="articleBody">
       {{ content }}
     </div>
 
