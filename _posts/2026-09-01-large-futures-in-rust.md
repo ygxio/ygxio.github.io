@@ -3,7 +3,10 @@ title: "Large futures in Rust"
 description: "How a thin async wrapper around tokio::time::timeout caused a memcpy in PgDog's hot path, and why removing it was worth ~8%."
 date: 2026-09-01 22:00:00 +0530
 tags: [rust, async, performance, pgdog]
+image: /assets/img/large-futures-cover.png
 ---
+
+![A large future being copied into the wrapper that awaits it.](/assets/img/large-futures-cover.png)
 
 ## Summary
 
