@@ -5,7 +5,10 @@ date: 2026-12-29 12:00:00 +0530
 tags: [postgres, rust, performance, paradedb]
 diagrams: true
 figure: grid
+image: /assets/img/segment-pruning-cover.png
 ---
+
+![Each square is a segment. Most are cut away before they are ever read.](/assets/img/segment-pruning-cover.png)
 
 The fastest way to read data is to prove you don't need it.
 
