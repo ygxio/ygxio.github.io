@@ -1,0 +1,16 @@
+- title: Prune segments with dynamic filters
+  project: ParadeDB
+  note: Joins and Top-K queries skip index segments using filters built at run time.
+  url: https://github.com/paradedb/paradedb/pull/7990
+- title: String and bytes ORDER BY in lazy-sorted joins
+  project: ParadeDB
+  note: Extends lazy sorting on the probe side of a join to text and bytes columns.
+  url: https://github.com/paradedb/paradedb/pull/7353
+- title: Carry text columns through aggregates deferred
+  project: ParadeDB
+  note: Columns that depend on the primary key are carried through the aggregate undecoded.
+  url: https://github.com/paradedb/paradedb/pull/7165
+- title: Remove a future copy from the connection pool
+  project: PgDog
+  note: Almost 8% faster under the benchmark workload.
+  url: https://github.com/pgdogdev/pgdog/pull/1360

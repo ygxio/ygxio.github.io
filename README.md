@@ -15,12 +15,14 @@ Commit and push to `main`; GitHub Pages rebuilds. URL is `/<slug>/`.
 
 ```yaml
 title: "Large futures in Rust"
-description: "One line used in link previews, the archive and the RSS feed."
+description: "One line shown under the title, on the home page and in link previews."
 date: 2026-09-01 22:00:00 +0530
 updated: 2026-09-10        # optional, shows "Updated ..."
 tags: [rust, performance]
 math: true                 # optional, loads KaTeX
 mermaid: true              # optional, renders ```mermaid blocks
+diagrams: true             # optional, loads assets/js/diagrams.js for <div data-viz="..."> blocks
+figure: grid               # optional, diagram shown when this is the newest post on the home page
 toc: false                 # optional, hides "On this page"
 image: /assets/img/x.png   # optional, social preview card
 ```
@@ -53,11 +55,11 @@ Reading (books, articles, blog posts) lives in `_data/books.yml`, newest first:
   link: https://...     # optional
 ```
 
-`/bookshelf/` lists them in order.
+`/bookshelf/` lists them in order. The header links to it once the list has an entry.
 
 ## Config
 
-`_config.yml`: `title`, `tagline`, `author`, `url`, `baseurl`, and `paper` (masthead name, motto, founding year for the volume number).
+`_config.yml`: `title`, `tagline`, `author`, `url`, `baseurl`.
 
 If the repo is named `<user>.github.io`, keep `baseurl: ""`. For a project repo, set `baseurl: "/<repo-name>"`.
 

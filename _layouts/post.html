@@ -5,25 +5,19 @@ layout: default
 <div class="post-grid{% if page.toc == false %} no-toc{% endif %}">
   <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
     <header class="post-header">
-      {% if page.tags.size > 0 %}<p class="kicker">{{ page.tags.first }}</p>{% endif %}
-      <h1 class="post-title" itemprop="headline">{{ page.title | escape }}</h1>
+      <h1 class="post-title" itemprop="headline">{{ page.title | smartify }}</h1>
+      {% if page.description %}<p class="post-lede">{{ page.description | escape }}</p>{% endif %}
       <p class="post-meta">
-        <span class="byline-name">By <span itemprop="author">{{ site.author.name }}</span></span>
-        <span aria-hidden="true">·</span>
         <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%B %-d, %Y' }}</time>
         <span aria-hidden="true">·</span>
         <span>{% include reading-time.html content=content %}</span>
         {% if page.updated %}<span aria-hidden="true">·</span>
         <span>Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%b %-d, %Y' }}</time></span>{% endif %}
+        {% if page.tags.size > 0 %}<span class="meta-tags">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</span>{% endif %}
       </p>
-      {% if page.tags.size > 0 %}
-      <p class="tags">
-        {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
-      </p>
-      {% endif %}
     </header>
 
-    <div class="prose dropcap" itemprop="articleBody">
+    <div class="prose" itemprop="articleBody">
       {{ content }}
     </div>
 
@@ -34,10 +28,10 @@ layout: default
       </p>
       <nav class="pager">
         {% if page.previous %}
-        <a class="pager-prev" href="{{ page.previous.url | relative_url }}"><span>← Older</span>{{ page.previous.title | escape }}</a>
+        <a class="pager-prev" href="{{ page.previous.url | relative_url }}"><span>← Older</span>{{ page.previous.title | smartify }}</a>
         {% else %}<span></span>{% endif %}
         {% if page.next %}
-        <a class="pager-next" href="{{ page.next.url | relative_url }}"><span>Newer →</span>{{ page.next.title | escape }}</a>
+        <a class="pager-next" href="{{ page.next.url | relative_url }}"><span>Newer →</span>{{ page.next.title | smartify }}</a>
         {% endif %}
       </nav>
     </footer>

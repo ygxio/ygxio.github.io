@@ -65,7 +65,7 @@
   // ---- Reading progress ----
   var bar = document.querySelector('.progress span');
   if (bar) {
-    var post = document.querySelector('.post');
+    var post = document.querySelector('.post > .prose');
     var update = function () {
       var total = post.offsetTop + post.offsetHeight - window.innerHeight;
       var p = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 1;

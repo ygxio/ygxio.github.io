@@ -1,12 +1,11 @@
 <ul class="post-list">
-  {%- assign list_limit = include.limit | default: 100000 -%}
-  {%- for post in include.posts limit: list_limit -%}
+  {%- for post in include.posts -%}
   <li>
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
     <div>
-      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-      {%- if post.description and include.desc != false %}<p class="post-desc">{{ post.description | escape }}</p>{% endif -%}
+    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | smartify }}</a>
+    {%- if post.description %}<p class="post-desc">{{ post.description | escape }}</p>{% endif %}
     </div>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
   </li>
   {%- endfor -%}
 </ul>

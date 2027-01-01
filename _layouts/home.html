@@ -1,26 +1,40 @@
 ---
 layout: default
 ---
-<section class="wrap-wide front">
-  <div class="front-top">
-    <div class="front-main">
-      <h2 class="box-title">Latest</h2>
-      {% if site.posts.size > 0 %}
-      {% include post-list.html posts=site.posts limit=10 desc=false %}
-      {% if site.posts.size > 10 %}<p class="archive-link"><a href="{{ '/archive/' | relative_url }}">Every back issue in the archive →</a></p>{% endif %}
-      {% else %}
-      <p class="post-desc">The presses are warming up. First story soon.</p>
-      {% endif %}
-    </div>
-
-    <aside class="front-sidebar">
-      <section class="box">
-        <h3 class="box-title">From the Editor</h3>
-        <div class="box-body">{{ content }}</div>
-        <a class="box-more" href="{{ '/about/' | relative_url }}">More about the editor →</a>
-      </section>
-
-    </aside>
+{% assign latest = site.posts.first %}
+<section class="intro band">
+  <div class="wrap">
+    <h1>{{ page.headline | default: site.tagline }}</h1>
+    <div class="prose">{{ content }}</div>
   </div>
-
 </section>
+
+<div class="wrap home">
+  {% if latest %}
+  <section>
+    <h2 class="section-title">Writing</h2>
+    <article class="latest">
+      <a class="post-link" href="{{ latest.url | relative_url }}">{{ latest.title | smartify }}</a>
+      {% if latest.description %}<p class="post-desc">{{ latest.description | escape }}</p>{% endif %}
+      <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%b %-d, %Y' }}</time>
+      {% if latest.figure %}<div class="viz" data-viz="{{ latest.figure }}"></div>{% endif %}
+    </article>
+    {% if site.posts.size > 1 %}
+    {% assign older = site.posts | slice: 1, 8 %}
+    {% include post-list.html posts=older %}
+    {% endif %}
+    {% if site.posts.size > 9 %}<p class="more"><a href="{{ '/archive/' | relative_url }}">All posts</a></p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if site.data.work.size > 0 %}
+  <section>
+    <h2 class="section-title">Open source</h2>
+    <ul class="work">
+      {% for w in site.data.work %}
+      <li><span>{{ w.project }}</span><a href="{{ w.url }}">{{ w.title }}</a><p>{{ w.note }}</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>

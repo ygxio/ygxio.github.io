@@ -1,12 +1,11 @@
 ---
 title: About
-kicker: From the Editor
 permalink: /about/
 ---
 
-I'm Yogesh Singla, and I love to work on databases.
+I'm Yogesh Singla. I like finding out why software is slow and making it faster, especially databases, connection poolers and storage engines.
 
-## Correspondence
+Recent work includes query performance in [ParadeDB](https://github.com/paradedb/paradedb), a Postgres extension for search and analytics, and in [PgDog](https://github.com/pgdogdev/pgdog), a Rust connection pooler for PostgreSQL.
 
 - GitHub: [ygxio](https://github.com/ygxio)
 - Email: yogeshsingla481 [at] gmail [dot] com
